@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<style>
+    .update_btn {
+        font-weight: bold;
+        border: 3px solid black;
+        position: absolute;
+        top: 560px;
+        left: 350px;
+        border-radius: 5px;
+        padding: 1.5% 5%;
+        /* margin-right: 2%;
+        margin-top: 4%; */
+        color: gray;
+        background-color: black;
+    }
+
+    .update_btn:hover {
+        color: black;
+        background-color: gray;
+    }
+
+    .update_btn:active {
+        color: gray;
+        background-color: black;
+    }
+    
+    .si {
+        padding-top: 1.5%;
+        padding-bottom: 1.5%;
+        padding-left: 2%;
+        padding-right: 15%;
+        border-radius: 8px;
+        box-shadow: 2px 2px 5px #00E0FF;
+    }
+    
+    .sfname {
+        margin-left: 4%;
+    }
+    
+    .semail {
+        margin-left: 10.8%;
+    }
+    
+    .spno {
+        margin-left: 4.3%;
+    }
+    
+    .saddress1 {
+        margin-left: 4.4%;
+    }
+    
+    .saddress2 {
+        margin-left: 4.4%;
+    }
+    
+    .scity {
+        margin-left: 13%;
+    }
+    
+    .sstate {
+        margin-left: 11.3%;
+    }
+    
+    .szipcode {
+        margin-left: 7%;
+    }
+    
+    .scountry {
+        margin-left: 6.9%;
+    }
+    
+    .card label {
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .continue_btn {
+        font-weight: bold;
+        border: 3px solid black;
+        border-radius: 5px;
+        padding: 1% 4%;
+        margin-left: 80%;
+        margin-top: 2%;
+        color: gray;
+        background-color: black;
+    }
+    
+    .continue_btn:hover {
+        color: black;
+        background-color: gray;
+    }
+    
+    .continue_btn:active {
+        color: gray;
+        background-color: black;
+    }
+</style>
+<!-- Header-->
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">Checkout</h1>
+            <p class="lead fw-normal text-white-50 mb-0">Review Your Order...</p>
+        </div>
+    </div>
+</header>
+<br />
+
+
+<!-- <div class="container">
+    <div class="row">
+
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-header">
+                    Order Summary
+                </div>
+                <div class="card-body">
+                    {% for product in cart_products %}
+                    {{ product.name }}:
+                    {% if product.is_sale %}
+                    ${{ product.sale_price }}
+                    {% else %}
+                    ${{ product.price }}
+                    {% endif %}
+
+                    <br />
+                    <small>Quantity:
+                        {% for key, value in quantities.items %}
+                        {% if key == product.id|slugify %}
+                        {{ value }}
+                        {% endif %}
+                        {% endfor %}</small>
+                    <br /><br />
+
+                    {% endfor %}
+                    Total: ${{ totals }}
+                    <br /><br />
+                    <a href="{% url 'cart_summary' %}" class="btn btn-sm btn-outline-secondary">Update Items</a>
+                </div>
+            </div>
+            <br /><br />
+            <div class="card">
+                <div class="card-header">
+                    Shipping Info
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{% url 'billing_info' %}">
+                        {% csrf_token %}
+                        {{ shipping_form.as_p }}
+
+                </div>
+            </div>
+            <br />
+
+            <button type="submit" class="btn btn-secondary">
+                Continue To Billing
+            </button>
+
+            </form>
+            <br /><br />
+
+
+        </div>
+    </div>
+</div> -->
+
+
+<div class="container" style="margin-bottom: 20px;">
+    <div class="row">
+        <div class="col">
+            <div class="card">
+                <div class="card-header" style="padding-left: 35px;">
+                    Order Summary
+                </div>
+                <div class="card-body" style="margin-bottom: 10px;">
+                    <div class="row" style="width: 500px; margin-left: 10px;">
+                        {% for product in cart_products %}
+                        <div class="col" style="width: 100px; margin-bottom: 30px;">
+                            <img src="{{ product.image.url }}" class="card-img-top" alt="..." style="width: 100px;" />
+                        </div>
+                        <div class="col" style="margin-bottom: 30px;">
+                            <h5 class="" style=" color: black; width: 350px; margin-top: 10px;">{{ product.name }}</h5>
+                            
+                            {% if product.is_sale %}
+                            <p style="font-weight: bold; color: rgb(5, 190, 5);">
+                                <strike style="font-weight: normal; color: rgb(245, 48, 48);">
+                                    ${{ product.price }}
+                                </strike>
+                                &nbsp; ${{ product.sale_price }}
+                            </p>
+                            {% else %}
+                            <p class="card-text" style="font-weight: bold; color: rgb(5, 190, 5);">
+                                ${{ product.price }}
+                            </p>
+                            {% endif %}
+                            <p>
+                                Quantity:
+                                {% for key, value in quantities.items %}
+                                {% if key == product.id|slugify %}
+                                {{ value }}
+                                {% endif %}
+                                {% endfor %}
+                            </p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <br>
+                    <div>
+                        <h5 style=" width: 180px; color: black; font-weight: bold; margin-left: 150px;">
+                            Total: ${{ totals }} </h5>
+                        <a href="{% url 'cart_summary' %}"><button class="update_btn">Update Items</button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card">
+                <div class="card-header" style="padding-left: 32px;">
+                    Shipping Info
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{% url 'billing_info' %}" style="margin-left: 20px;">
+                        {% csrf_token %}
+                        {{ shipping_form.as_p }}
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <button type="submit" class="continue_btn">Continue To Billing</button>
+    </form>
+</div>
+
+{% endblock %}

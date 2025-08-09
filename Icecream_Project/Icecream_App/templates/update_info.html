@@ -1,0 +1,194 @@
+{%extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+
+    <title>Update User-Anto Ice Cream</title>
+
+    <style>
+        * {
+            margin: 0%;
+            padding: 0%;
+        }
+
+        body {
+            background-image:url("{% static 'images/ice_ai.jpg' %}");
+            background-size: cover;
+        }
+
+        .card-body {
+            margin-top: 10%;
+            margin-bottom: 10%;
+            margin-left: 15%;
+            margin-right: 15%;
+            /* border: 4px solid #E8FFE8; */
+            /* background-color: #E8FFE8; */
+            background-image:url("{% static 'images/Cotton candy, with its light, airy texture and….jpg' %}");
+            background-size: cover;
+            box-shadow: 3px 3px 10px 5px #00E0FF;
+        }
+
+        .content {
+            bottom: 0;
+            margin-left: 1px;
+            background: rgba(255, 255, 255, 0.5);
+            color: black;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .ui {
+            padding-top: 1.5%;
+            padding-bottom: 1.5%;
+            padding-left: 2%;
+            padding-right: 15%;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px #00E0FF;
+        }
+
+        .phone {
+            margin-left: 4%;
+        }
+
+        .address {
+            margin-left: 4.3%;
+        }
+
+        .address2 {
+            margin-left: 4.2%;
+        }
+
+        .city {
+            margin-left: 15.8%;
+        }
+
+        .state {
+            margin-left: 13.4%;
+        }
+
+        .zipcode {
+            margin-left: 7.8%;
+        }
+
+        .country {
+            margin-left: 7.5%;
+        }
+
+        .si {
+            padding-top: 1.5%;
+            padding-bottom: 1.5%;
+            padding-left: 2%;
+            padding-right: 15%;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px #00E0FF;
+        }
+
+        .sfname {
+            margin-left: 4%;
+        }
+
+        .semail {
+            margin-left: 12.8%;
+        }
+
+        .spno {
+            margin-left: 4.4%;
+        }
+
+        .saddress1 {
+            margin-left: 4.5%;
+        }
+
+        .saddress2 {
+            margin-left: 4.6%;
+        }
+
+        .scity {
+            margin-left: 15.7%;
+        }
+
+        .sstate {
+            margin-left: 13.6%;
+        }
+
+        .szipcode {
+            margin-left: 7.8%;
+        }
+
+        .scountry {
+            margin-left: 7.7%;
+        }
+
+        .card-body button {
+            margin-top: 2%;
+            /* margin-left: 25%; */
+            padding: 1% 5%;
+            color: white;
+            border: #00E0FF;
+            border-radius: 5px;
+            background-color: #00E0FF;
+            font-weight: bold;
+        }
+
+        .card-body button:hover {
+            color: black;
+            background-color: #74F9FF;
+        }
+
+        .content label {
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="card-body">
+        <div class="content">
+        <div class="row">
+                <div class="col">
+                    <h1 style="text-align: center;">UPDATE INFO</h1>
+                    <form method="POST" action="{% url 'update_info' %}" style="margin-left: 60px; margin-top: 90px;">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                    </form>
+                </div>
+                <div class="col">
+                    <h1 style="text-align: center;">SHIPPING INFORMATION</h1>
+                    <form style="margin-left: 50px; margin-top: 40px;">
+                        {% csrf_token %}
+                        {{ shipping_form.as_p }}
+                    </form>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <button type="submit">Update Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- <div class="container">
+        <h1 class="display-4 fw-bolder">UPDATE INFO</h1>
+        <div class="col-md-6 offset-md-3">
+            <form method="POST" action="{% url 'update_info' %}">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn text-white " style="background-color:#d296de">
+                    update profile
+                </button>
+            </form>
+            <a href="{% url 'update_password'%}" class="btn btn-secondary">update password </a>
+
+        </div>
+    </div> -->
+
+</body>
+
+</html>
+{% endblock %}

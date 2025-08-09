@@ -1,0 +1,380 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<head>
+  <title>Cart-Anto Ice Cream</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+  <style>
+    * {
+      margin: 0%;
+      padding: 0%;
+    }
+
+    .cartbody {
+      width: 65%;
+      height: 60vh;
+      border: 1px solid #00E0FF;
+      /* background-color: #E8FFE8; */
+      background-image: url("{% static 'images/smoke3.jpg' %}");
+      background-size: cover;
+      box-shadow: 3px 3px 10px 5px #00E0FF;
+      /*opacity: 0.3;*/
+      margin-top: 5%;
+      margin-left: 15%;
+      margin-bottom: 5%;
+    }
+
+    .empty {
+      margin-top: 10%;
+      margin-left: 15%;
+      color: black;
+    }
+
+    .deals {
+      list-style-type: none;
+      margin-left: 15%;
+      margin-right: 66%;
+      font-size: 25px;
+      color: blue;
+    }
+
+    .deals:hover {
+      color: black;
+      cursor: pointer;
+    }
+  </style>
+  <style>
+    #col2 {
+      margin-top: 2%;
+      margin-right: 1.5%;
+      margin-left: 1.5%;
+      margin-bottom: 1%;
+    }
+
+    #card2 {
+      text-align: center;
+      border: 2px solid #00E0FF;
+      border-radius: 10px;
+      background-color: #A6FFF2;
+      transition: transform 0.5s;
+    }
+
+
+    #card2:hover {
+      text-align: center;
+      box-shadow: 0px 4px 10px 2px #00E0FF;
+      border-radius: 10px;
+      background-color: #74F9FF;
+      transform: scale(1.1);
+    }
+
+
+    #card2 img {
+      padding: 0px 20px;
+      margin-top: 5px;
+      cursor: pointer;
+    }
+
+    #card2 label {
+      color: black;
+      font-weight: bold;
+      font-style: italic;
+      font-size: large;
+      cursor: pointer;
+      height: 40px;
+    }
+
+    #card2 label:hover {
+      color: #3E64FF;
+    }
+  </style>
+  <style>
+    .coconut {
+      width: 70%;
+      margin-top: 10%;
+    }
+
+    .col label {
+      margin-top: 3%;
+    }
+
+    .col select {
+      margin-left: 4%;
+      padding: 1% 3%;
+    }
+
+
+    .details_btn {
+      font-weight: bold;
+      border: 3px solid black;
+      border-radius: 5px;
+      padding: 1.5% 5%;
+      margin-right: 2%;
+      margin-top: 4%;
+      color: blue;
+      background-color: black;
+    }
+
+    .details_btn:hover {
+      color: black;
+      background-color: blue;
+    }
+
+    .details_btn:active {
+      color: blue;
+      background-color: black;
+    }
+
+    .add-cart-btn {
+      font-weight: bold;
+      border: 3px solid black;
+      border-radius: 5px;
+      padding: 1.5% 4%;
+      margin-right: 2%;
+      margin-top: 4%;
+      color: #0dcaf0;
+      background-color: black;
+    }
+
+    .add-cart-btn:hover {
+      color: black;
+      background-color: #0dcaf0;
+    }
+
+    .add-cart-btn:active {
+      color: #0dcaf0;
+      background-color: black;
+    }
+
+    .delete-cart {
+      font-weight: bold;
+      border: 3px solid black;
+      border-radius: 5px;
+      padding: 1.5% 4%;
+      margin-right: 2%;
+      margin-top: 4%;
+      color: red;
+      background-color: black;
+    }
+
+    .delete-cart:hover {
+      color: black;
+      background-color: red;
+    }
+
+    .delete-cart:active {
+      color: red;
+      background-color: black;
+    }
+
+    .qquantity-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Arial, sans-serif;
+    }
+
+    .quantity-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #ccc;
+      background-color: white;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 30px;
+      text-align: center;
+      padding: 0;
+    }
+
+    .quantity-input {
+      width: 40px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+  </style>
+
+</head>
+
+
+<body style="background-color: white;">
+
+
+
+  <!-- product loop -->
+  <!-- <div class="container" id="container">  -->
+  <div class="container mt-3 pb-3 mb-3 " style="background-color: #e8ffe8;">
+    <div class="row">
+      {% if wish_products %}
+      {% for product in wish_products %}
+      {% if product.is_available %}
+      <div class="col-2" id="col2">
+        <div class="card full-click" data-href="{% url 'details' product.pk %}">
+          <div class="card" id="card2" style="width: 14rem;">
+            <img src="{{ product.image.url }}" class="card-img-top" alt="...">
+            <div class="card-body">
+              <label class="card-title">{{ product.name }}</label>
+
+              {% if product.is_sale %}
+              <p style="font-weight: bold; color: rgb(5, 190, 5); text-decoration: none !important;">
+                <strike style="font-weight: normal; color: rgb(245, 48, 48);">
+                  ${{ product.price }}
+                </strike>
+                &nbsp; ${{ product.sale_price }}
+              </p>
+              {% else %}
+              <p class="card-text" style="font-weight: bold; color: rgb(5, 190, 5);">
+                ${{ product.price }}
+              </p>
+              {% endif %}
+
+              <!-- <a href="{% url 'details' product.pk %}"><button class="details_btn">View details</button></a> -->
+              <!-- <button class="buy" id="add-cart" value="{{ product.id }}">Add to Card</button> -->
+              <button class="add-cart-btn" data-product-id="{{ product.id }}" data-product-qty="1">Add to
+  Cart</button>
+              <button type="button" class=" delete-cart" role="button" data-bs-toggle="button"
+                data-index="{{product.id}}">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% else %}
+
+      <div class="col-2" id="col2" style=" opacity: 0.3;">
+        <div class="card full-click" data-href="{% url 'details' product.pk %}">
+          <div class="card" id="card2" style="width: 14rem;">
+            <img src="{{ product.image.url }}" class="card-img-top" alt="...">
+            <div class="card-body">
+              <label class="card-title">{{ product.name }}</label>
+
+              <h4 style="color: red; font-style: italic;">Not available</h4>
+              <a href="{% url 'details' product.pk %}"><button class="details_btn">View details</button></a>
+              <button type="button" class="delete-cart" role="button" data-bs-toggle="button"
+                data-index="{{product.id}}">Delete</button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <!-- product loop -->
+
+
+
+    {% else %}
+
+    <div class="cartbody">
+      <h1 class="empty">Your IceCream Cart is Empty?</h1>
+      <li class="deals">
+        <a class="dropdown-item" href="{% url 'moreproduct' %}">Shop today’s deals</a>
+      </li>
+    </div>
+
+    {% endif %}
+
+  </div>
+
+
+</body>
+
+<script>
+
+  $('.full-click').on('click', function (e) {
+    if (!$(e.target).closest('button').length) {
+      window.location = $(this).data('href');
+    }
+  });
+
+
+  // add cart
+
+  $(document).on('click', '.add-cart-btn', function (e) {
+    e.preventDefault();
+
+    const productId = $(this).data('product-id');
+    const productQty = $(this).data('product-qty');
+
+    $.ajax({
+      type: 'POST',
+      url: "{% url 'cart_add' %}",
+      data: {
+        product_id: productId,
+        product_qty: productQty,
+        csrfmiddlewaretoken: '{{ csrf_token }}',
+        action: 'post'
+      },
+      success: function (json) {
+        // alert("✅ Item added to cart!");
+        // Optional: update navbar or redirect
+        // window.location.href = "{% url 'cart_summary' %}";
+        // $("#cart_quantity").text(json.qty);
+        location.reload();
+      },
+      error: function (xhr, errmsg, err) {
+        console.log("Error:", errmsg);
+      }
+    });
+  });
+
+
+
+
+  // $(document).on('click', '#add-cart', function (e) {
+  //   e.preventDefault();
+  //   $.ajax({
+  //     type: 'POST',
+  //     url: "{% url 'cart_add' %}",
+  //     data: {
+  //       product_id: $('#add-cart').val(),
+  //       // product_qty: $('#qty-cart option:selected').text(),
+  //       csrfmiddlewaretoken: '{{ csrf_token }}',
+  //       action: 'post'
+  //     },
+
+  //     success: function (json) {
+  //       // document.getElementById("cart_quantity").textContent = json.qty
+  //     },
+
+  //     error: function (xhr, errmsg, err) {
+
+  //     }
+  //   });
+  // });
+
+
+  // //delete
+  $(document).on('click', '.delete-cart', function (e) {
+    e.preventDefault();
+    var productid = $(this).data('index');
+    $.ajax({
+      type: 'POST',
+      url: "{% url 'wishlist_delete' %}",
+      data: {
+        product_id: productid,
+        csrfmiddlewaretoken: '{{ csrf_token }}',
+        action: 'post',
+      },
+
+      success: function (json) {
+        location.reload();
+      },
+
+      error: function (xhr, errmsg, err) {
+
+      }
+
+    });
+
+  });
+</script>
+
+{% endblock %}

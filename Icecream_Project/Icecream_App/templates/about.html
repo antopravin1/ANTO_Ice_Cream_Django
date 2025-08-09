@@ -1,0 +1,288 @@
+{%extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+
+    <title>About-Anto Ice Cream</title>
+    
+    <style>
+        * {
+            margin: 0%;
+            padding: 0%;
+        }
+
+        .about-us {
+            overflow: hidden;
+        }
+
+        .about1-text {
+            text-align: center;
+            padding-top: 50px;
+            padding-bottom: 60px;
+            background-color: #f3d250;
+        }
+
+        .about1-text h3 {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 35px;
+            letter-spacing: 0.5px;
+            font-family: "Merriweather", serif;
+            font-weight: 800;
+        }
+
+        .about2-img {
+            width: 100%;
+        }
+
+        .about2-img img {
+            width: 100%;
+            height: auto;
+        }
+
+        .author-images img {
+            width: 100px;
+            border: 1px solid white;
+            border-radius: 50px;
+        }
+
+        .best-author {
+            display: flex;
+            width: 100%;
+            padding-top: 50px;
+            padding-bottom: 40px;
+        }
+
+        .about3-text {
+            background-color: #fce786;
+            padding-top: 50px;
+        }
+
+        .about3-text h3 {
+            text-align: center;
+            font-size: 25px;
+            font-weight: 700;
+            font-family: "Merriweather", serif;
+            font-weight: 900;
+        }
+
+        .author-images {
+            width: 30%;
+            height: auto;
+            text-align: center;
+        }
+
+        .author2-images img {
+            width: 100px;
+            height: 100px;
+            border: 1px solid white;
+            border-radius: 50px;
+        }
+
+        .author2-images {
+            width: 30%;
+            height: auto;
+            text-align: center;
+        }
+
+        .author2-images {
+            width: 30%;
+            height: auto;
+            text-align: center;
+            margin-left: 30px;
+        }
+
+        .author3-images img {
+            width: 100px;
+            height: 100px;
+            border: 1px solid white;
+            border-radius: 50px;
+        }
+
+        .author3-images {
+            width: 30%;
+            height: auto;
+            text-align: center;
+        }
+
+        .author3-images {
+            width: 30%;
+            height: auto;
+            text-align: center;
+            margin-left: 60px;
+        }
+
+        .feedback {
+            padding-top: 80px;
+            padding-bottom: 60px;
+            background-color: #ffaaae;
+            width: 100%;
+        }
+
+        .feed1 {
+            width: 50%;
+            margin-top: 2%;
+            text-align: center;
+        }
+
+        .feed1 p {
+            font-family: "Playwrite GB S", cursive;
+        }
+
+        .feed1 h4 {
+            margin-left: 200px;
+            font-family: "Playwrite GB S", cursive;
+            font-weight: 800;
+        }
+
+        .company {
+            width: 50%;
+            margin-left: 60%;
+            margin-top: 5%;
+        }
+
+        .colab1 {
+            position: relative;
+            bottom: 220px;
+            left: 50px;
+        }
+
+        .colab2 {
+            position: relative;
+            bottom: 220px;
+            left: 100px;
+        }
+
+        .colab3 {
+            position: relative;
+            bottom: 220px;
+            left: 170px;
+        }
+
+        .colab4 {
+            position: relative;
+            bottom: 100px;
+            right: 240px;
+        }
+
+        .colab5 {
+            position: relative;
+            bottom: 120px;
+            right: 180px;
+        }
+
+        .colab6 {
+            position: relative;
+            bottom: 120px;
+            right: 110px;
+        }
+
+        .company img {
+            width: 90px;
+            height: auto;
+        }
+
+        .dir-about {
+            text-align: end;
+        }
+
+        .om h3 a {
+            text-decoration: none;
+        }
+
+        .dir-about .om {
+            position: relative;
+            margin-right: 170px;
+            color: grey;
+            font-size: 16px;
+        }
+
+        .om:hover {
+            color: #d22d16;
+            cursor: pointer;
+        }
+
+        .dir-about .abt {
+            position: relative;
+            margin-right: 80px;
+            bottom: 35px;
+            font-size: 16px;
+        }
+
+        .about-us h2 {
+            /* position: relative; */
+            margin-top: 2%;
+            margin-left: 2%;
+            font-size: 30px;
+            font-family: "Sora", "HelveticaNeue-Light";
+            color: #d22d16;
+
+        }
+
+    </style>
+</head>
+<body>
+    <section class="about-us">
+        <h2>About Us</h2>
+    </section>
+    <!-- <section class="about1">
+        <div class="about1-text">
+
+            <h3>Welcome to Frost & Flavors Ice Cream Shop, the ultimate destination for all ice cream lovers! 🍦✨ We
+                take pride in offering a diverse and delightful collection of flavors, catering to every taste and
+                craving. Whether you love classic favorites or adventurous new creations, our ice creams are crafted to
+                bring you the perfect blend of richness, creaminess, and indulgence in every scoop! 🍨💕</h3>
+        </div>
+    </section> -->
+
+    <section class="about2-img">
+        <img src="{% static 'images/logoanto.jpg' %}" alt="">
+    </section>
+    <section class="about3-text">
+        <h3>TOP Brands</h3>
+        <div class="best-author">
+            <div class="author-images">
+                <img src="{% static 'images/author-images1.avif' %}" alt="">
+                <h2>Ben & Jerry’s</h2>
+                <p>Indulge in rich, creamy, and creative flavors from one of the world's most beloved ice cream brands,
+                    known for its chunky mix-ins and socially responsible initiatives.</p>
+            </div>
+            <div class="author2-images">
+                <img src="{% static 'images/author-images2.jpeg' %}" alt="">
+                <h2>Häagen-Dazs</h2>
+                <p>Experience luxury in every scoop with Häagen-Dazs, a brand known for its smooth, rich texture and
+                    high-quality ingredients, bringing elegance to frozen treats.</p>
+            </div>
+            <div class="author3-images">
+                <img src="{% static 'images/author-images3.webp' %}" alt="">
+                <h2>Baskin-Robbins</h2>
+                <p>With 31 flavors and counting, Baskin-Robbins continues to surprise ice cream lovers with a wide
+                    variety of delicious and unique flavors for every taste.<br>in August 2021. Born. London, England.
+                </p>
+            </div>
+        </div>
+        <section class="feedback">
+            <div class="feed1">
+                <p>A brand synonymous with indulgence and sophistication, Magnum offers premium ice cream coated in rich
+                    Belgian chocolate, making every bite unforgettableg, Baskin-Robbins continues to surprise ice cream
+                    lovers with a wide variety,31 flavors and counting, Baskin-Robbins continues to surprise ice cream
+                </p>
+                <h4> -ANTO</h4>
+            </div>
+            <div class="company">
+                <img src="{% static 'images/colab1-image.png' %}" alt="" class="colab1">
+                <img src="{% static 'images/colab2-images.png' %}" alt="" class="colab2">
+                <img src="{% static 'images/colab3-image.svg' %}" alt="" class="colab3">
+                <img src="{% static 'images/colab4-image.svg' %}" alt="" class="colab4">
+                <img src="{% static 'images/colab5-image.svg' %}" alt="" class="colab5">
+                <img src="{% static 'images/colab6-image.svg' %}" alt="" class="colab6">
+            </div>
+        </section>
+    </section>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,66 @@
+{%extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <title>Cart-Anto Ice Cream</title>
+
+    <style>
+        * {
+            margin: 0%;
+            padding: 0%;
+        }
+
+        .cartbody {
+            width: 65%;
+            height: 60vh;
+            border: 1px solid #00E0FF;
+            /* background-color: #E8FFE8; */
+            background-image: url("{% static 'images/smoke3.jpg' %}");
+            background-size: cover;
+            box-shadow: 3px 3px 10px 5px #00E0FF;
+            /*opacity: 0.3;*/
+            margin-top: 5%;
+            margin-left: 15%;
+            margin-bottom: 5%;
+        }
+
+        .empty {
+            margin-top: 10%;
+            margin-left: 15%;
+            color: black;
+        }
+
+        .deals{
+            list-style-type:none;
+            margin-left: 15%;
+            margin-right: 66%;
+            font-size: 25px;
+            color: black;
+        }
+
+        .deals:hover {
+            color: blue;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="cartbody">
+        <h1 class="empty">Your IceCream Cart is Empty?</h1>
+        <!-- <a href="home.html" class="p">Shop today’s deals</a> -->
+        <li class="deals">
+            <a class="dropdown-item" href="{% url 'home' %}">Shop today’s deals</a>
+        </li>
+    </div>
+</body>
+
+</html>
+{% endblock %}

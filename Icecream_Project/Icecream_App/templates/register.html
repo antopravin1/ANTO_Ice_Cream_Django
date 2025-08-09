@@ -1,0 +1,160 @@
+{%extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+
+    <title>Register-Anto Ice Cream</title>
+
+    <style>
+        * {
+            margin: 0%;
+            padding: 0%;
+        }
+
+        body {
+            background-image:url("{% static 'images/ice_ai.jpg' %}");
+            background-size: cover;
+            background-color: rgba(0, 0, 255, 0.457);
+        }
+
+        .card-body {
+            margin-top: 10%;
+            margin-bottom: 10%;
+            margin-left: 30%;
+            margin-right: 30%;
+            /* border: 1px solid #00E0FF; */
+            background-color: #E8FFE8;
+            box-shadow: 3px 3px 10px 5px #00E0FF;
+            background-image:url("{% static 'images/Cotton candy, with its light, airy texture and….jpg' %}");
+            background-size: cover;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.5);
+            color: black;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .login label{
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .exampleFormControlInput1 {
+            padding: 1.5% 6%;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px #00E0FF;
+        }
+
+        .uname {
+            margin-left: 25.2%;
+        }
+
+        .email {
+            margin-left: 26%;
+        }
+
+        .fname {
+            margin-left: 16.6%;
+        }
+
+        .lname {
+            margin-left: 17.2%;
+        }
+
+        .password1 {
+            margin-left: 19.1%;
+        }
+
+        .password2 {
+            margin-left: 4%;
+        }
+
+        .card-body button {
+            padding-left: 10%;
+            margin-left: 10%;
+            padding-right: 10%;
+            padding-top: 2%;
+            padding-bottom: 2%;
+            color: white;
+            border: #00E0FF;
+            border-radius: 5px;
+            background-color: #00E0FF;
+            font-weight: bold;
+        }
+
+        .card-body button:hover {
+            border: #74F9FF;
+            background-color: #74F9FF;
+        }
+
+        .pass {
+            text-decoration: none;
+            color: black;
+            margin-left: 30%;
+            font-weight: bold;
+        }
+
+        .pass:hover {
+            text-decoration: none;
+            color: #00E0FF;
+            margin-left: 30%;
+            font-weight: bold;
+        }
+
+        .loginbutton {
+            margin-bottom: 10%;
+            margin-top: 5%;
+        }
+    </style>
+</head>
+
+
+<body>
+    <div class="card-body">
+        <div class="content">
+            <h1 class="card-title" style="text-align: center; margin-top: 4%;">REGISTER</h1>
+            <section class="login" style="margin-left: 80px; margin-top: 4%;">
+                <!-- <form method="POST" action=""> -->
+                <form method="POST" action="{% url 'register' %}">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <!-- <button type="submit" class="btn text-white"
+                    style="background-color: aqua; padding: 10px 20px; cursor: pointer;">Register</button> -->
+
+
+                    <!-- <div class="mb-3">
+                    <input type="text" id="exampleFormControlInput1" placeholder="Name" name="Name">
+                </div>
+                <div class="mb-3">
+                    <input type="email" id="exampleFormControlInput1" placeholder="Email" name="Email">
+                </div>
+                <div class="mb-3">
+                    <input type="text" id="exampleFormControlInput1" placeholder="First Name" name="First Name">
+                </div>
+                <div class="mb-3">
+                    <input type="text" id="exampleFormControlInput1" placeholder="Last Name" name="Last Name">
+                </div>
+                <div class="mb-3">
+                    <input type="password" id="exampleFormControlInput1" placeholder="Password" name="password">
+                </div>
+                <div class="mb-3">
+                    <input type="password" id="exampleFormControlInput1" placeholder="Confirm Password" name="Confirm Password">
+                </div> -->
+            </section>
+            <section class="loginbutton">
+                <button type="submit" class=""> register </button>
+                <a href="{% url 'login' %}" class="pass">Go to Login</a>
+            </section>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
+{% endblock %}

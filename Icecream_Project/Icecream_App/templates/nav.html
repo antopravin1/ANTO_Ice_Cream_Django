@@ -1,0 +1,214 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e8ffe8;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      background-color: #00e0ff;
+    }
+
+    .navbar img {
+      margin-left: 50px;
+    }
+
+    .navbar li {
+      margin-left: 10%;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: bold;
+      /* background-color: #00e0ff; */
+      /* color: rgb(218, 6, 6);  */
+    }
+
+    .navbar li:hover {
+      margin-left: 10%;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: bold;
+      /* color: white; */
+    }
+
+    #dropdown-item:hover {
+      background-color: #74f9ff;
+      /* text-shadow: 0px 15px 10px #74f9ff; */
+      /* text-shadow: #74f9ff ; */
+    }
+
+    #navbarSupportedContent {
+      margin-left: 3%;
+    }
+
+    .d-flex {
+      margin-right: 30px;
+    }
+
+    .d-flex .navbutton {
+      margin-right: 10px;
+    }
+
+    .navbutton {
+      color: black;
+      font-weight: bold;
+      border-color: black;
+      padding-bottom: 0%;
+      /* background-color: #db0c7e; */
+    }
+
+    .navbutton:hover {
+      border-color: #e8ffe8;
+      background-color: #74f9ff;
+    }
+
+    .navuser {
+      margin-right: 30px;
+      font-size: 30px;
+    }
+
+    .offcanvas-body {
+      background-image: url("{% static 'images/Download premium vector.jpg' %}");
+      background-size: cover;
+      /* background: linear-gradient(to right,#082962,#5c7cb1,#a3b2dc); */
+    }
+
+    .navusercontent {
+      font-size: 20px;
+      margin-top: 250px;
+      margin-left: 60px;
+      /* position: fixed; */
+      bottom: 0;
+      background: rgb(250, 243, 227, 0.5);
+      color: black;
+      width: 80%;
+      padding: 20px;
+    }
+
+    /* .offcanvas-title{
+      color: linear-gradient(to right,#082962,#5c7cb1,#a3b2dc);
+    } */
+  </style>
+</head>
+
+<body>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+    <div class="offcanvas-header" style="background: #fbf4e4;">
+      <h5 class="offcanvas-title" id="offcanvasExampleLabel"><i class="bi bi-person-gear fs-4"></i> User ProFile
+        {{ request.username }}
+      </h5>
+      <button type="button" style="color: #d2d7e2;" class="btn-close text-reset text-white" data-bs-dismiss="offcanvas"
+        aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="navbar-nav me-5 mb-2 mb-lg-0 navusercontent">
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a id="w" class="nav-link" aria-current="page" href="/logout"><i class="bi bi-power fs-4"></i>
+            Logout</a>
+        </li>
+        <li class="nav-item">
+          <a id="w" class="nav-link" aria-current="page" href="{% url 'update_user' %}"><i
+              class="bi bi-person-dash fs-4"></i> Update User</a>
+        </li>
+        <li class="nav-item">
+          <a id="w" class="nav-link" aria-current="page" href="{% url 'update_password' %}"><i
+              class="bi bi-person-lock fs-4"></i> Update Password</a>
+        </li>
+        <li class="nav-item">
+          <a id="w" class="nav-link" aria-current="page" href="{% url 'update_info' %}"><i
+              class="bi bi-person-exclamation fs-4"></i> Update info</a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a id="t" class="nav-link" aria-current="page" href="{% url 'register' %}"><i
+              class="bi bi-person-add fs-4"></i> Register</a>
+        </li>
+        <li class="nav-item">
+          <a id="t" class="nav-link" aria-current="page" href="{% url 'login' %}"><i class="bi bi-person-down fs-4"></i>
+            Login</a>
+        </li>
+        {% endif %}
+
+
+      </ul>
+    </div>
+  </div>
+
+
+
+
+  <nav class="navbar navbar-expand-lg">
+    <img src="{% static 'images/antologo.png' %}" alt="logo" class="antologo" width="100px" height="80px" />
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="{% url 'home' %}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="{% url 'about' %}">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="{% url 'search' %}">search</a>
+        </li>
+        <!-- {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/logout">Logout</a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="{% url 'login' %}">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="{% url 'register' %}">Register</a>
+        </li>
+        {% endif %} -->
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" aria-current="page" href="#" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">Categories</a>
+          <ul class="dropdown-menu" style="background-color: #00e0ff;">
+            <li>
+              <a class="dropdown-item" id="dropdown-item" href="#">Stawberry</a>
+            </li>
+            <li>
+              <a class="dropdown-item" id="dropdown-item" href="#">Vennila</a>
+            </li>
+            <li>
+              <a class="dropdown-item" id="dropdown-item" href="{% url 'top_flavour' %}">Top Flavours</a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item" id="dropdown-item" href="#">Other Flavours</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <form class="d-flex">
+        <a class="nav-link" aria-current="page" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button"
+          aria-controls="offcanvasExample"><i class="bi bi-person-circle navuser"></i>
+        </a>
+        <a class="btn navbutton" aria-current="page" href="{% url 'search' %}"><i class="bi bi-search"></i> search</a>
+        
+        <a href="{% url 'cart_summary' %}" class="btn navbutton" type="submit"><i class="bi bi-cart3"></i>
+          Cart <span class="badge bg-dark rounded-circle " id="cart_quantity">{{ cart|length }}</span></a>
+        <a href="{% url 'wishlist' %}" class="btn navbutton" type="submit"><i class="bi bi-suit-heart"></i>
+          Wishlist <span class="badge bg-dark rounded-circle " id="wish_quantity">{{ wish|length }}</span></a>
+      </form>
+    </div>
+  </nav>
+</body>
+
+</html>
